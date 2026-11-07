@@ -9,13 +9,14 @@
 #include "common.h"
 #include "mem.h"
 #include <stdio.h>
+#include "variables.h"
+
 // TODO fix the padding
 static void foo() {
 }
 
 // This can't be in the header because this file assume it returns void* (or was implicitly called)
 void* Mem_SaveRA(void*);
-
 
 // Allocates with the start of the data aligned to align (a power of two). If the first try isn't aligned,
 // it frees it, allocates a filler block to push the next allocation to an aligned address, allocates again
@@ -66,7 +67,6 @@ void* Mem_Alloc(s32 size, s32 ownerLess1, char* file, s32 line) {
     return ptr;
 }
 
-extern s8 gDebugMode;
 // Allocates from the debug heap. Returns NULL outside debug mode.
 // Callers should use the enum `AllocOwner`, not the raw defines
 void* Mem_AllocDebug(s32 size, s32 ownerLess1, char* file, s32 line) {

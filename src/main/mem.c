@@ -11,6 +11,7 @@
 // The public wrappers (Mem_Alloc, Mem_Free, malloc, ...) are in mem2.c.
 
 #include "common.h"
+#include "variables.h"
 #include "mem.h"
 #include <stddef.h>
 #include <string.h>
@@ -29,8 +30,6 @@
 
 #define PTR_TO_BLOCK(ptr) ((MemControlBlock*)ptr - 1)
 #define BLOCK_TO_PTR(block) ((void*)(block + 1))
-
-extern s8 gDebugMode;
 
 // When set, the next failed allocation returns NULL instead of reporting the failure and retrying.
 // Cleared by every allocation.

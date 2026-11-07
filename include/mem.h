@@ -99,6 +99,7 @@ void* Mem_ReallocBlock(int heapIdx, int owner, void* ptr, unsigned int size);
 void Mem_FreeBlock(void* ptr, s32 owner);
 extern void* Mem_AllocDefault(s32 arg0);
 extern void Mem_FreeDefault(void* arg0);
+extern void* Mem_StrDupDebug(char* arg0);
 
 static inline void GetRa(void** ra) {
     asm("move $15, %0\n\t"
