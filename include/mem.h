@@ -1,8 +1,6 @@
 #ifndef MEM_H
 #define MEM_H
 
-typedef unsigned int u_long128 __attribute__((mode(TI)));
-
 // Block owner IDs (MemControlBlock.attr.bits.owner).
 // Callers of Mem_Alloc and friends pass the owner minus one; the stored value indexes sMemOwnerNames in mem.c.
 // These defines should only be used inside the allocate. External users should use the enum `AllocOwner`
@@ -101,6 +99,7 @@ void* Mem_ReallocBlock(int heapIdx, int owner, void* ptr, unsigned int size);
 void Mem_FreeBlock(void* ptr, s32 owner);
 extern void* Mem_AllocDefault(s32 arg0);
 extern void Mem_FreeDefault(void* arg0);
+extern void* Mem_StrDupDebug(char* arg0);
 
 static inline void GetRa(void** ra) {
     asm("move $15, %0\n\t"
