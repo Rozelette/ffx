@@ -28,16 +28,10 @@ OBJDUMP_CMD = $(OBJDUMP) $(OBJDUMP_FLAGS) $@ > $(@:.o=.s)
 OBJCOPY_BIN = $(OBJCOPY) -O binary $@ $@.bin
 
 # Each version gets its own asm, build output, linker inputs and checksum. src/ is shared, and the C
-# files use VERSION_INTL / VERSION_US_ALPHA where the versions differ.
+# files use VERSION_INTL, etc. where the versions differ.
 ifeq ($(VERSION), intl)
   GAME_CODE := SLPS_250.88
   VERSION_DEFINE := -DVERSION_INTL
-  ROM_PAD :=
-else ifeq ($(VERSION), us_alpha)
-  GAME_CODE := SLUS_203.12
-  VERSION_DEFINE := -DVERSION_US_ALPHA
-  # Pad the target ROM up to .sbss so it ends where the zerofill segment starts
-  ROM_PAD := --pad-to 0x56A300
 else
   $(error Unsupported version $(VERSION))
 endif
@@ -88,7 +82,7 @@ $(ROM): $(ELF)
 
 # The single LOAD segment is RWX by design (code and data share one segment, like the original ELF)
 $(ELF): $(LDSCRIPT) $(O_FILES) $(UNDEFINED_FUNCS) $(UNDEFINED_SYMS)
-	$(LD) -T $(LDSCRIPT) -T $(UNDEFINED_FUNCS) -T $(UNDEFINED_SYMS) -EL --no-warn-rwx-segments -Map $(MAP) -o $@
+	$(LD) -T $(LDSCRIPT) -T $(UNDEFINED_FUNCS) -T $(UNDEFINED_SYMS) -EL -Map $(MAP) -o $@
 
 diff-init: all
 	$(RM) -rf expected/$(BUILD_DIR)
@@ -109,7 +103,7 @@ init:
 #TODO better padding than hard-coded end address
 setup: venv
 	#$(MAKE) -C tools
-	$(OBJCOPY) -O binary --gap-fill=0x00 $(ROM_PAD) $(GAME_CODE) $(GAME_CODE).rom
+	$(OBJCOPY) -O binary --gap-fill=0x00 $(GAME_CODE) $(GAME_CODE).rom
 
 venv:
 # Create the virtual environment if it doesn't exist.
