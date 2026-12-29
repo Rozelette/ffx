@@ -556,11 +556,7 @@ found:
     return cur + 1;
 }
 #else
-#if defined(VERSION_US_ALPHA)
-INCLUDE_ASM("asm/us_alpha/nonmatchings/main/mem", Mem_AllocBlock);
-#else
 INCLUDE_ASM("asm/intl/nonmatchings/main/mem", Mem_AllocBlock);
-#endif
 #endif
 
 // Resizes an allocation. Shrinking frees the tail in place. Growing allocates a new block with the old
@@ -624,11 +620,7 @@ void Mem_MarkFree(MemControlBlock* mcb) {
 }
 #else
 void Mem_MarkFree(MemControlBlock* mcb);
-#if defined(VERSION_US_ALPHA)
-INCLUDE_ASM("asm/us_alpha/nonmatchings/main/mem", Mem_MarkFree);
-#else
 INCLUDE_ASM("asm/intl/nonmatchings/main/mem", Mem_MarkFree);
-#endif
 #endif
 
 // Merges a free block with the free blocks around it and returns the merged block
@@ -876,11 +868,7 @@ s32 Mem_CompactBlock(void** handle, u32* movedBytes) {
     return rv;
 }
 #else
-#if defined(VERSION_US_ALPHA)
-INCLUDE_ASM("asm/us_alpha/nonmatchings/main/mem", Mem_CompactBlock);
-#else
 INCLUDE_ASM("asm/intl/nonmatchings/main/mem", Mem_CompactBlock);
-#endif
 #endif
 
 void Mem_SetSubType(void* ptr, s32 subType) {
